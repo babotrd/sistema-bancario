@@ -3,6 +3,7 @@ import os
 import subprocess
 
 def limpiar_pantalla():
+    """Limpia la pantalla"""
     comando = "cls" if os.name == "nt" else "clear"
     subprocess.run(comando, shell = True)
 
@@ -38,13 +39,14 @@ def crear_cuenta(cuentas):
     while True:
         nombre = input("Ingrese su nombre: ").lower()
         apellido = input("Ingrese su apellido: ").lower()
+        saldo = 0.00
         if nombre.isdigit() == True or apellido.isdigit() == True:
             print("El Nombre y Apellido no debe contener numeros\n")
 
         else:
             break
 
-    informacion_cuenta = {"Nombre" : nombre.title(), "Apellido" : apellido.title(), "Saldo": 0.00}
+    informacion_cuenta = {"Nombre" : nombre.title(), "Apellido" : apellido.title(), "Saldo": round(saldo, 2)}
 
 
     #Loop para ingresar pin, valida que el pin sea numérico, no esté en blanco y que sea mayor de 4 y menor de 6 digitos
@@ -107,21 +109,20 @@ def iniciar_sesion(cuentas):
                 elif cuentas[numero_cuenta]["PIN"] == pin:
                     limpiar_pantalla()
                     mensaje(cuentas,numero_cuenta)                 
-                    return ver_saldo(cuentas, numero_cuenta)
+                    return numero_cuenta
                 
                 else:
                     print("Pin incorrecto, vuelva a intentarlo")
                     intentos += 1
 
             if intentos == 3:
-                return "La cuenta ha sido bloqueada"
-
+                return 
+            
         else:
             print("El numero de cuenta no existe o es incorrecto")
             intentos += 1
-
-    return "ingreso incorrectamente la cuenta 3 veces, cerrando sesion"
-
+    
+    return 
 
 def ver_saldo(cuentas, numero_cuenta):
     """Función para retornar mensaje con la información del saldo"""
@@ -131,12 +132,48 @@ def ver_saldo(cuentas, numero_cuenta):
 def depositar(cuentas, numero_cuenta):
     """Función para depositar dinero"""
 
-    depositar = float(input("¿Ingrese la cantidad a depositar?"))
+    while True:
 
-    if depositar <= 0:
-        print("La cantidad a depositar debe ser mayor a 0")
+        depositar = float(input("Ingrese la cantidad a depositar: $"))
+
+        if depositar <= 0:
+            print("La cantidad a depositar debe ser mayor a 0")
+
+        else:
+            cuentas[numero_cuenta]["Saldo"] += depositar
+            return f"Confirmación de deposito, su sueldo actual es de ${cuentas[numero_cuenta]["Saldo"]}\n"
+        
+def retirar(cuentas, numero_cuenta):
+    """Función para retirar dinero"""
+    while True:
+
+        retirar = float(input("Ingrese la cantidad a retirar: $"))
+
+        if retirar <= 0:
+            print("La cantidad a depositar debe ser mayor a 0")
+
+        elif retirar > cuentas[numero_cuenta]["Saldo"]:
+            return "Saldo insuficiente\n"
+
+        else:
+            cuentas[numero_cuenta]["Saldo"] -= retirar
+            return f"Confirmación de retiro, su sueldo actual es de ${cuentas[numero_cuenta]["Saldo"]}\n"
+        
+def transferir(cuentas, numero_cuenta):
+    """Función para transferencia de dinero"""
+
+    numero_cuenta = input("Ingrese el numero de cuenta a la que desea transferir: ")
+
+    if numero_cuenta.isdigit() == False:
+        print("El numero de cuenta debe ser numerico")
+
+    elif numero_cuenta.isdigit() is not cuentas:
+        print("El numero de cuenta ingresado no existe o es incorrecto")
 
     else:
-        cuentas[numero_cuenta]["Saldo"] = depositar
+        transferencia = float(input("Entre la cantidad a transferir"))
 
-        return f"Su saldo actual es de ${cuentas[numero_cuenta]["Saldo"]}"
+        transferencia += cuentas[numero_cuenta]["Saldo"]
+
+        return
+
