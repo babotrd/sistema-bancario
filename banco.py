@@ -124,7 +124,7 @@ def iniciar_sesion(cuentas):
 
 
 def ver_saldo(cuentas, numero_cuenta):
-    """Función para retornar mensake con la información del saldo"""
+    """Función para retornar mensaje con la información del saldo"""
 
     return f"{cuentas[numero_cuenta]["Nombre"]} {cuentas[numero_cuenta]["Apellido"]} en su {cuentas[numero_cuenta]["Tipo de Cuenta"]} tiene un saldo de ${cuentas[numero_cuenta]["Saldo"]}"
             
