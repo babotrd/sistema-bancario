@@ -141,7 +141,7 @@ def depositar(cuentas, numero_cuenta):
 
         else:
             cuentas[numero_cuenta]["Saldo"] += depositar
-            return f"Confirmación de deposito, su sueldo actual es de ${cuentas[numero_cuenta]["Saldo"]}\n"
+            return f"Confirmación de deposito, su saldo actual es de ${cuentas[numero_cuenta]["Saldo"]}\n"
         
 def retirar(cuentas, numero_cuenta):
     """Función para retirar dinero"""
@@ -153,27 +153,42 @@ def retirar(cuentas, numero_cuenta):
             print("La cantidad a depositar debe ser mayor a 0")
 
         elif retirar > cuentas[numero_cuenta]["Saldo"]:
-            return "Saldo insuficiente\n"
+            print("Saldo insuficiente\n")
 
         else:
             cuentas[numero_cuenta]["Saldo"] -= retirar
-            return f"Confirmación de retiro, su sueldo actual es de ${cuentas[numero_cuenta]["Saldo"]}\n"
+            return f"Confirmación de retiro, su saldo actual es de ${cuentas[numero_cuenta]["Saldo"]}\n"
         
-def transferir(cuentas, numero_cuenta):
-    """Función para transferencia de dinero"""
+def transferencia(cuentas, numero_cuenta):
+    """Función para transferir dinero a otra cuenta"""
+    while True:
+        cuenta_a_transferir = input("Ingrese el numero de cuenta al que desea transferir o 0 para salir: ")
 
-    numero_cuenta = input("Ingrese el numero de cuenta a la que desea transferir: ")
+        if cuenta_a_transferir == numero_cuenta:
+            print("El numero de cuenta no puede ser el mismo de donde va a transferir, escoja otra cuenta o presione el 0 para salir")
+            continue
 
-    if numero_cuenta.isdigit() == False:
-        print("El numero de cuenta debe ser numerico")
+        elif cuenta_a_transferir == "0":
+            break
 
-    elif numero_cuenta.isdigit() is not cuentas:
-        print("El numero de cuenta ingresado no existe o es incorrecto")
+        elif cuenta_a_transferir.isdigit() == True and cuenta_a_transferir in cuentas:
+            
+            while True:
+                transferir = float(input("Ingrese la cantidad que desea transferir: $"))
+                if transferir > cuentas[numero_cuenta]["Saldo"]:
+                    print("Saldo Insuficiente, vuelva a intentarlo o presione 0 para salir")
 
-    else:
-        transferencia = float(input("Entre la cantidad a transferir"))
+                elif transferir == 0:
+                    break
 
-        transferencia += cuentas[numero_cuenta]["Saldo"]
+                else:
 
-        return
+                    cuentas[numero_cuenta]["Saldo"] -= transferir
+                    cuentas[cuenta_a_transferir]["Saldo"] += transferir
 
+                    return "Transferencia Completada"
+
+        else:
+            print("Cuenta incorrecta o no existe")
+            continue
+            

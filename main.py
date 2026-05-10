@@ -6,7 +6,6 @@ def main():
     cuentas = {}
     numero_cuenta = None
 
-
     while True:
     
         print("Bienvenido, favor de seleccionar una de las siguientes opciones.\n"
@@ -24,7 +23,6 @@ def main():
 
         elif opcion == "2":
             numero_cuenta = banco.iniciar_sesion(cuentas)
-            print(numero_cuenta)
 
             if numero_cuenta is not None:
                 while True:
@@ -51,14 +49,18 @@ def main():
                         print(banco.retirar(cuentas, numero_cuenta))
 
                     elif opcion == "4":
-                        pass
+                        print(banco.transferencia(cuentas, numero_cuenta))
 
                     elif opcion == "5":
                         print("Cerrando sesion")
-                        break
+                        break      
 
             else:
                 print("Numero de cuenta o PIN invalido")
+
+        #esta opcion es solo para pruebas
+        # elif opcion == "6":
+        #     print(cuentas) 
 
         elif opcion == "3":
             print("Adios")
